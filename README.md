@@ -1,3 +1,11 @@
+# VaaniFlow-openenv (IntentFlow OpenEnv)
+
+**Meta OpenEnv RL Challenge Submission**
+
+IntentFlow is a multi-agent enterprise IT support simulation environment. An LLM agent resolves customer support tickets by navigating a deterministic 6-step pipeline with per-step rewards, empathy gating, RAG-based knowledge retrieval, safety validation, and self-healing fallback logic.
+
+**Note:** The container exits after completing inference by design (non-server workload).
+
 ---
 title: intentflow-env
 emoji: 🤖
@@ -6,15 +14,6 @@ colorTo: purple
 sdk: docker
 pinned: false
 license: mit
----
-
-# IntentFlow OpenEnv
-
-**Meta OpenEnv RL Challenge Submission**
-
-IntentFlow is a multi-agent enterprise IT support simulation environment. An LLM agent resolves customer support tickets by navigating a deterministic 6-step pipeline with per-step rewards, empathy gating, RAG-based knowledge retrieval, safety validation, and self-healing fallback logic.
-
-**Note:** The container exits after completing inference by design (non-server workload).
 ---
 
 ## Environment Overview
@@ -41,9 +40,9 @@ Each `step()` returns a JSON observation:
 | `transcript` | `str` | Customer's raw text |
 | `step_name` | `str` | Current required step |
 | `stress_level` | `float [0,1]` | Deterministic urgency score |
-| `intent` | `str\|null` | Filled after TRIAGE |
-| `knowledge_context` | `str\|null` | Retrieved policy after RETRIEVE |
-| `last_action_error` | `str\|null` | Error from last step, or null |
+| `intent` | `str|null` | Filled after TRIAGE |
+| `knowledge_context` | `str|null` | Retrieved policy after RETRIEVE |
+| `last_action_error` | `str|null` | Error from last step, or null |
 | `done` | `bool` | Episode terminal flag |
 
 ---
@@ -95,17 +94,17 @@ Each `step()` returns a JSON observation:
 ### Docker
 
 ```bash
-docker build -t intentflow-env .
-docker run -p 7860:7860 intentflow-env
+docker build -t vaaniflow-openenv .
+docker run -p 7860:7860 vaaniflow-openenv
 ```
 
 ### Running Inference
 
 ```bash
-export API_BASE_URL="https://api.openai.com/v1"
-export MODEL_NAME="gpt-4.1-mini"
-export HF_TOKEN="your_token_here"
-export ENV_BASE_URL="http://localhost:7860"
+set API_BASE_URL=https://api.openai.com/v1
+set MODEL_NAME=gpt-4o-mini
+set HF_TOKEN=your_token_here
+set ENV_BASE_URL=http://localhost:7860
 
 python inference.py
 ```
@@ -123,9 +122,9 @@ openenv validate --url http://localhost:7860
 
 | Task | Model | Score |
 |---|---|---|
-| `billing-dispute-simple` | gpt-4.1-mini | ~0.85 |
-| `password-reset-stressed` | gpt-4.1-mini | ~0.65 |
-| `multi-system-failure-recovery` | gpt-4.1-mini | ~0.40 |
+| `billing-dispute-simple` | gpt-4o-mini | ~0.85 |
+| `password-reset-stressed` | gpt-4o-mini | ~0.65 |
+| `multi-system-failure-recovery` | gpt-4o-mini | ~0.40 |
 | **Average** | | **~0.63** |
 
 ---
